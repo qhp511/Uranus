@@ -1,0 +1,422 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(circle at top, #1e2b5c, #050816 70%);
+  color: #f6f0df;
+  user-select: none;
+}
+
+.space {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Top left archive label */
+.space::before {
+  content: "← SOL SYSTEM ARCHIVE";
+  position: absolute;
+  top: 42px;
+  left: 62px;
+  z-index: 30;
+
+  font-size: 11px;
+  letter-spacing: 7px;
+  font-weight: 400;
+  color: rgba(246, 240, 223, 0.68);
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#d8f8ff 1.5px, transparent 1.5px),
+    radial-gradient(#2e64ff 2px, transparent 2px);
+  background-size: 100px 100px, 180px 180px, 260px 260px;
+  background-position: 0 0, 60px 90px, 120px 40px;
+  opacity: 0.48;
+  animation: Stars 60s linear infinite;
+}
+
+@keyframes Stars {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(120px);
+  }
+}
+
+/* Title - archive style */
+.title {
+  position: absolute;
+  top: 46px;
+  left: 920px;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  color: #f6f0df;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.title::before {
+  content: "SOL SYSTEM / 07";
+  display: block;
+  margin-bottom: 18px;
+
+  font-size: 12px;
+  letter-spacing: 8px;
+  font-weight: 400;
+  color: rgba(246, 240, 223, 0.58);
+}
+
+.title h1 {
+  font-size: 62px;
+  line-height: 0.75;
+  letter-spacing: 14px;
+  font-weight: 400;
+  color: #f6f0df;
+  text-shadow: 0 12px 45px rgba(0, 0, 0, 0.38);
+}
+
+/* Information */
+.information-planet {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.information {
+  position: absolute;
+  width: 330px;
+  color: #f6f0df;
+  text-shadow: none;
+}
+
+/* thin archive line above every text block */
+.information::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-bottom: 18px;
+  background: rgba(246, 240, 223, 0.2);
+}
+
+.information h2 {
+  position: relative;
+  margin-bottom: 22px;
+  padding-left: 52px;
+
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #f6f0df;
+}
+
+.information h2::before {
+  position: absolute;
+  left: 0;
+  top: -7px;
+
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+
+  border: 1px solid rgba(246, 240, 223, 0.32);
+  color: rgba(246, 240, 223, 0.9);
+
+  font-size: 11px;
+  letter-spacing: 1px;
+  line-height: 34px;
+  text-align: center;
+  font-weight: 400;
+}
+
+.appearance-box h2::before {
+  content: "01";
+}
+
+.behavior-box h2::before {
+  content: "02";
+}
+
+.exploration-box h2::before {
+  content: "03";
+}
+
+.information h3 {
+  margin-top: 18px;
+  margin-bottom: 7px;
+
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: #f6f0df;
+}
+
+.information p {
+  max-width: 92%;
+  margin-bottom: 10px;
+
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: rgba(246, 240, 223, 0.74);
+}
+
+/* Text positions */
+.appearance-box {
+  top: 220px;
+  left: 430px;
+}
+
+.behavior-box {
+  top: 170px;
+  left: 780px;
+}
+
+.exploration-box {
+  top: 220px;
+  left: 1150px;
+}
+
+/* Planet */
+.planet-area {
+  position: absolute;
+  top: 350px;
+  left: 200px;
+  width: 460px;
+  height: 460px;
+  transform: translate(-50%, -50%);
+}
+
+.uranus {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  cursor: grab;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ddffff 0%,
+      #9be8ef 20%,
+      #5fbfd0 45%,
+      #8de1e9 65%,
+      #4aa9bb 85%,
+      #d9ffff 100%
+    );
+
+  box-shadow:
+    0 0 70px rgba(120, 240, 255, 0.7),
+    inset -35px -25px 55px rgba(0, 0, 0, 0.25),
+    inset 25px 20px 35px rgba(255, 255, 255, 0.35);
+
+  transform: translate(-50%, -50%) rotate(98deg);
+  transition: box-shadow 0.3s;
+  z-index: 3;
+}
+
+.uranus:active {
+  cursor: grabbing;
+}
+
+.uranus::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.18) 0px,
+      rgba(255,255,255,0.18) 6px,
+      transparent 6px,
+      transparent 24px
+    );
+
+  opacity: 0.35;
+}
+
+.ring {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 440px;
+  height: 120px;
+
+  border: 7px solid rgba(220, 255, 255, 0.35);
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%) rotate(98deg);
+  box-shadow: 0 0 25px rgba(170, 250, 255, 0.3);
+  z-index: 2;
+}
+
+/* Tip text */
+.tip {
+  position: absolute;
+  bottom: 150px;
+  width: 420px;
+  text-align: center;
+
+  color: rgba(246, 240, 223, 0.62);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+
+  z-index: 5;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Message */
+.message {
+  position: absolute;
+  bottom: 50px;
+  width: 420px;
+  text-align: center;
+
+  color: rgba(246, 240, 223, 0.86);
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+
+  opacity: 0;
+  transform: translateY(15px);
+  transition: 0.5s;
+  z-index: 5;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 950px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .space {
+    min-height: 100vh;
+    height: auto;
+    overflow: hidden;
+    padding-bottom: 80px;
+  }
+
+  .space::before {
+    top: 28px;
+    left: 28px;
+    font-size: 9px;
+    letter-spacing: 4px;
+  }
+
+  .title {
+    top: 72px;
+  }
+
+  .title::before {
+    margin-bottom: 14px;
+    font-size: 9px;
+    letter-spacing: 4px;
+  }
+
+  .title h1 {
+    font-size: 42px;
+    letter-spacing: 8px;
+  }
+
+  .planet-area {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 170px auto 40px;
+    transform: none;
+    width: 330px;
+    height: 330px;
+  }
+
+  .uranus {
+    width: 240px;
+    height: 240px;
+  }
+
+  .ring {
+    width: 340px;
+    height: 92px;
+  }
+
+  .tip {
+    position: relative;
+    bottom: auto;
+    width: 84%;
+    margin: 0 auto 24px;
+    font-size: 15px;
+  }
+
+  .message {
+    position: relative;
+    bottom: auto;
+    width: 84%;
+    margin: 0 auto 36px;
+    font-size: 20px;
+  }
+
+  .information-planet {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 34px;
+    width: 84%;
+    margin: 0 auto;
+    pointer-events: auto;
+  }
+
+  .information {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+  }
+
+  .information p {
+    max-width: 100%;
+  }
+}
